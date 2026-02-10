@@ -105,8 +105,8 @@ link_dotfiles() {
 
     # Git
     mkdir -p ~/.config/git
-    ln -sf "$DOTFILES_DIR/git/.gitconfig ~/.gitconfig"
-    ln -sf "$DOTFILES_DIR/git/.gitignore_global ~/.gitignore_global
+    ln -sf "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
+    ln -sf "$DOTFILES_DIR/git/.gitignore_global" "$HOME/.gitignore_global"
     print_success "Git 配置已链接"
 
     # Neovim

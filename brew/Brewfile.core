@@ -4,9 +4,9 @@
 # 每日使用，无之不可
 # 用法: brew bundle --file=brew/Brewfile.core
 
-tap "homebrew/cask"
-tap "homebrew/bundle"
-tap "homebrew/core"
+# NOTE: 2025+ Homebrew 通常不需要显式 tap homebrew/core 或 homebrew/cask
+# homebrew/bundle 也已 deprecated（内容已迁移到 Homebrew/core）。
+# 保留这些 tap 可能会导致 `brew bundle` 失败（提示 tap 不再需要）。
 
 # ============================================
 # Shell 核心
