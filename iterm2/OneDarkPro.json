@@ -24,7 +24,7 @@
         "Green Component" : 0.875
       },
       "Name" : "One Dark Pro (Dynamic)",
-      "Non Ascii Font" : "JetBrainsMonoNLNFM-Regular 17",
+      "Non Ascii Font" : "JetBrainsMonoNLNFM-Regular 19",
       "Use Non-ASCII Font" : true,
       "Columns" : 120,
       "Ansi 5 Color" : {
@@ -34,7 +34,7 @@
         "Alpha Component" : 1,
         "Green Component" : 0.47099999999999997
       },
-      "Rows" : 35,
+      "Rows" : 50,
       "Foreground Color" : {
         "Red Component" : 0.67100000000000004,
         "Color Space" : "sRGB",
@@ -142,7 +142,7 @@
         "Alpha Component" : 1,
         "Green Component" : 0.69799999999999995
       },
-      "HotKey Key Code" : 49,
+      "HotKey Key Code" : 50,
       "Custom Directory" : "Recycle",
       "Cursor Text Color" : {
         "Red Component" : 0.157,
@@ -161,7 +161,7 @@
       "Scrollback Lines" : 50000,
       "Scrollback With Status Bar" : true,
       "Scrollback in Alternate Screen" : true,
-      "Normal Font" : "JetBrainsMonoNLNFM-Regular 17",
+      "Normal Font" : "JetBrainsMonoNLNFM-Regular 19",
       "Ansi 13 Color" : {
         "Red Component" : 0.77600000000000002,
         "Color Space" : "sRGB",

@@ -82,6 +82,7 @@ dotfiles/
 │   └── starship.toml          # 极简提示符
 ├── prompts/                   # Prompt 教学库
 ├── zsh/                       # Zsh 配置 ✅ (Starship + 懒加载优化)
+│   ├── .zshenv                # fnm 与 npm 全局命令的共享 PATH 引导
 │   ├── .zshrc                 # Zsh 主配置
 │   ├── .zimrc                 # Zim 模块配置
 │   └── docs/                  # Zsh 文档
@@ -151,6 +152,7 @@ brew bundle --file=brew/Brewfile.core
 brew bundle --file=brew/Brewfile.tools
 
 # 链接配置文件
+ln -sf ~/Documents/dotfiles/zsh/.zshenv ~/.zshenv
 ln -sf ~/Documents/dotfiles/zsh/.zshrc ~/.zshrc
 ln -sf ~/Documents/dotfiles/zsh/.zimrc ~/.zimrc
 ln -sf ~/Documents/dotfiles/git/.gitconfig ~/.gitconfig
@@ -161,10 +163,17 @@ zimfw install
 
 ### 配置 iTerm2
 
-1. 打开 iTerm2 → Settings → Profiles
-2. 点击 "Other Actions..." → "Import JSON Profiles..."
-3. 选择 `iterm2/OneDarkPro.json`
-4. 设置为默认 Profile
+1. 运行 `./sync.sh`，将仓库 Profile 链接到 iTerm2 的 `DynamicProfiles` 目录
+2. 打开 iTerm2 → Settings → Profiles
+3. 将 `One Dark Pro (Dynamic)` 设置为默认 Profile
+
+### 验证终端配置
+
+检查 Ghostty、iTerm2 和 Zsh 是否仍指向仓库中的唯一配置源：
+
+```bash
+./scripts/verify-terminal-config.sh
+```
 
 ### 配置 atuin (可选)
 
@@ -365,7 +374,7 @@ A: 编辑 `~/.zimrc`，添加 `zmodule <plugin-name>`，然后运行 `zimfw inst
 A: 编辑 `nvim/lua/plugins/` 下的文件，添加插件配置。详见 [nvim/README.md](nvim/README.md)
 
 ### Q: 如何自定义 iTerm2 主题？
-A: 编辑 `iterm2/OneDarkPro.json` 中的颜色值，然后重新导入 Profile
+A: 编辑 `iterm2/OneDarkPro.json` 中的颜色值；iTerm2 会自动重载链接的 Dynamic Profile
 
 ### Q: 如何查看项目历史？
 A: 查看 `.claude/PROJECT_LOG.md` 获取完整历史记录

@@ -72,6 +72,7 @@ dotfiles/
 ├── starship/                  # Starship Prompt ✅
 │   └── starship.toml          # Minimal prompt
 ├── zsh/                       # Zsh Configuration ✅
+│   ├── .zshenv                # Shared PATH/bootstrap for fnm and npm CLIs
 │   ├── .zshrc                 # Zsh main config
 │   ├── .zimrc                 # Zim module config
 │   └── docs/                  # Zsh documentation
@@ -119,6 +120,13 @@ cd ~/Documents/dotfiles
 ./install.sh tools  # Core + Tool packages (Languages, Monitoring, AI)
 ./install.sh full   # Full install (with config linking, Zim init)
 ./install.sh sync   # Sync config only (for updates)
+```
+
+Verify that Ghostty, iTerm2, and Zsh still resolve to the repository's
+canonical configuration:
+
+```bash
+./scripts/verify-terminal-config.sh
 ```
 
 ---

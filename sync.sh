@@ -79,16 +79,12 @@ safe_link() {
 # ============================================
 sync_zsh() {
     log_info "同步 Zsh 配置..."
-    # 注意：实际使用的是 ~/.zshrc，可能与 dotfiles 不同
-    # 只同步 .zimrc，保留用户自定义的 .zshrc
-    safe_link "$DOTFILES_DIR/zsh/.zimrc" "$HOME/.zimrc"
+    # .zshenv 需要与仓库保持一致，保证 fnm/npm 全局命令在所有 shell 中可用
+    safe_link "$DOTFILES_DIR/zsh/.zshenv" "$HOME/.zshenv"
 
-    # 如果用户没有 .zshrc，则链接模板
-    if [[ ! -e "$HOME/.zshrc" ]]; then
-        safe_link "$DOTFILES_DIR/zsh/.zshrc" "$HOME/.zshrc"
-    else
-        log_info "保留现有 ~/.zshrc（如需更新请手动操作）"
-    fi
+    # 仓库是共享 shell 配置的唯一真相源；机器专属设置写入 ~/.zshrc.local
+    safe_link "$DOTFILES_DIR/zsh/.zshrc" "$HOME/.zshrc"
+    safe_link "$DOTFILES_DIR/zsh/.zimrc" "$HOME/.zimrc"
 }
 
 sync_git() {
@@ -115,13 +111,10 @@ sync_ghostty() {
 
 sync_iterm2() {
     log_info "同步 iTerm2 配置..."
-    # iTerm2 配置比较特殊，不使用 symlink
-    # 只提示用户手动导入 Profile
-    local iterm_plist="$HOME/Library/Preferences/com.googlecode.iterm2.plist"
-    if [[ -f "$iterm_plist" ]]; then
-        log_info "iTerm2 配置已存在，如需更新请手动导入:"
-        log_info "  Profile: $DOTFILES_DIR/iterm2/OneDarkPro.json"
-    fi
+    # DynamicProfiles 目录由 iTerm2 实时监听，链接后仓库即为唯一真相源
+    safe_link \
+        "$DOTFILES_DIR/iterm2/OneDarkPro.json" \
+        "$HOME/Library/Application Support/iTerm2/DynamicProfiles/OneDarkPro.json"
 }
 
 sync_starship() {

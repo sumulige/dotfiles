@@ -30,13 +30,13 @@
 | Profile | GUID | 用途 |
 |---------|------|------|
 | Default | (默认) | 系统默认配置，80x25 |
-| **One Dark Pro (Dynamic)** | `ONEDARKPRO-DYNAMIC-2026` | **主要使用，120x35** |
+| **One Dark Pro (Dynamic)** | `ONEDARKPRO-DYNAMIC-2026` | **备用终端，120x50** |
 
 ### 快速状态
 
 | 配置项 | 状态 | 说明 |
 |--------|------|------|
-| 字体 | ✅ JetBrains Mono 17pt | 等宽字体，适合编码 |
+| 字体 | ✅ JetBrains Mono 19pt | 等宽字体，适合编码 |
 | 行距 | ✅ 1.25 | 垂直间距，提高可读性 |
 | 光标 | ✅ Vertical Bar (#7DCFFF) | 现代风格，不遮挡文字 |
 | 对比度 | ✅ 6:1+ | WCAG AA+ 标准 |
@@ -119,7 +119,7 @@
 | 配置项 | 值 | 说明 |
 |--------|-----|------|
 | 列数 (Columns) | 120 | 适合 80 字符代码 + 侧边栏 |
-| 行数 (Rows) | 35 | 适合 MacBook 屏幕高度 |
+| 行数 (Rows) | 50 | 适合主力开发窗口 |
 | 窗口类型 | 2 | 普通窗口 |
 | 禁止调整大小 | true | 保持固定尺寸 |
 
@@ -127,8 +127,8 @@
 
 | 配置项 | 值 | 说明 |
 |--------|-----|------|
-| 正常字体 | JetBrainsMonoNLNFM-Regular 17 | 等宽字体，连字支持 |
-| 非 ASCII 字体 | JetBrainsMonoNLNFM-Regular 17 | 中文等字符 |
+| 正常字体 | JetBrainsMonoNLNFM-Regular 19 | 等宽字体，连字支持 |
+| 非 ASCII 字体 | JetBrainsMonoNLNFM-Regular 19 | 中文等字符 |
 | 水平间距 | 1.0 | 默认 |
 | **垂直间距** | **1.25** | **散光优化** |
 | 使用非 ASCII 字体 | true | 启用 |
@@ -142,10 +142,10 @@
 
 | 配置项 | 值 | 说明 |
 |--------|-----|------|
-| Scrollback Lines | 10000 | 滚动历史行数 |
+| Scrollback Lines | 50000 | 滚动历史行数 |
 | Unlimited Scrollback | false | 不使用无限滚动 |
 
-> **为什么是 10000 行?**
+> **为什么是 50000 行?**
 > - 足够查看较长的构建输出
 > - 不会占用过多内存
 > - Git log 等命令输出完全覆盖
@@ -186,10 +186,10 @@
 | 配置项 | 值 | 说明 |
 |--------|-----|------|
 | Has Hotkey | true | 启用热键 |
-| HotKey Key Code | 49 | 数字 "1" 键 |
-| HotKey Modifier Flags | 524288 | Command 键 |
+| HotKey Key Code | 50 | 反引号键 |
+| HotKey Modifier Flags | 262144 | Control 键 |
 
-> **快捷键**: `Cmd+1` 快速呼出 iTerm2 窗口
+> **快捷键**: `Ctrl+\`` 快速呼出 iTerm2 窗口
 
 ---
 
@@ -299,7 +299,7 @@ B = 0xFF / 255 = 1.0
 
 - ✅ 移除 BlueDolphin 主题
 - ✅ 设置 One Dark Pro 为默认 Profile
-- ✅ 配置热键 Cmd+1
+- ✅ 配置热键 Ctrl+`
 
 ---
 

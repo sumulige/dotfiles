@@ -8,7 +8,7 @@
 | 特性 | 说明 |
 |------|------|
 | **Quick Terminal** | `Ctrl+\`` 全局呼出浮动终端 |
-| **自动主题切换** | 跟随系统 Light/Dark 模式 |
+| **Flexoki Light** | 暖纸色浅色主题，适合长时间阅读 |
 | **Shell Integration** | 自动注入，无需配置 |
 | **50000 行滚动** | AI 长输出友好 |
 | **分屏快捷键** | 与 iTerm2 一致 |
@@ -20,7 +20,8 @@ ghostty/
 ├── config              # 主配置（已链接）
 ├── themes/
 │   ├── One Dark Pro    # 暗色主题（散光优化）
-│   └── One Light       # 亮色主题
+│   ├── One Light       # 亮色主题
+│   └── Flexoki Light   # 当前启用主题
 └── README.md
 ```
 
@@ -78,11 +79,11 @@ quick-terminal-position = top      # 从顶部滑出
 quick-terminal-animation-duration = 0.15  # 动画时长
 ```
 
-### 2. 自动主题切换
+### 2. Flexoki Light 主题
 
-跟随 macOS 系统外观自动切换：
+固定使用 Flexoki Light：
 ```
-theme = light:One Light,dark:One Dark Pro
+theme = Flexoki Light
 ```
 
 ### 3. Shell Integration
@@ -104,9 +105,9 @@ Ghostty 杀手锏 - 自动注入 shell 集成，无需手动配置：
 | 配置项 | iTerm2 | Ghostty |
 |--------|--------|---------|
 | 滚动缓冲 | 50000 行 | 50000 行 |
-| 字体 | JetBrains Mono 17pt | JetBrains Mono 17pt |
+| 字体 | JetBrains Mono 19pt | JetBrains Mono 19pt |
 | 行距 | 1.25 | 25% |
-| 主题切换 | 手动 | **自动** ✨ |
+| 主题 | One Dark Pro | Flexoki Light |
 | Quick Terminal | Hotkey Window | Quick Terminal |
 | Shell Integration | 手动配置 | **自动** ✨ |
 

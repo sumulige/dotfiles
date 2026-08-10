@@ -86,8 +86,8 @@ Zim fw:     ~20-30ms
 
 ```
 ~/Documents/dotfiles/zsh/
+├── .zshenv             # 共享 PATH / fnm / npm 全局命令引导
 ├── .zshrc              # 主配置入口
-├── .zprofile           # 环境变量配置
 ├── .zimrc             # Zim 框架配置
 ├── .p10k.zsh          # Powerlevel10k 配置
 ├── aliases.zsh         # 别名定义
@@ -133,20 +133,12 @@ brew install eza bat ripgrep fzf lazygit htop
 
 ### 3. 配置文件
 
-将以下内容添加到 `~/.zshrc`:
+链接仓库中的配置文件:
 
-```zsh
-# === Zim 框架 ===
-ZIM_HOME=${ZIM_HOME:-${ZDOTDIR:-$HOME}/.zim}
-[[ -f ${ZIM_HOME}/init.zsh ]] && source ${ZIM_HOME}/init.zsh
-
-# === 现代工具 ===
-eval "$(atuin init zsh)"
-eval "$(zoxide init zsh)"
-eval "$(direnv hook zsh)"
-
-# === 别名 ===
-source ~/Documents/dotfiles/zsh/aliases.zsh
+```bash
+ln -sf ~/Documents/dotfiles/zsh/.zshenv ~/.zshenv
+ln -sf ~/Documents/dotfiles/zsh/.zshrc ~/.zshrc
+ln -sf ~/Documents/dotfiles/zsh/.zimrc ~/.zimrc
 ```
 
 ### 4. 应用配置

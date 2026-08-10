@@ -11,19 +11,21 @@ iTerm2 → Settings → General → Preferences
 ✅ Save changes to folder when iTerm2 quits
 ```
 
-重启 iTerm2 即可。
+运行仓库根目录的 `./sync.sh`，将 `OneDarkPro.json` 链接到 iTerm2 的
+`DynamicProfiles` 目录。iTerm2 会自动重载 Profile；全局偏好仍从上述
+自定义目录读取。
 
 ## 配置概览
 
 | 配置项 | 值 | 说明 |
 |--------|-----|------|
 | 主题 | One Dark Pro - 散光优化版 | 深色护眼 |
-| 字体 | JetBrains Mono 17pt | 等宽字体 |
+| 字体 | JetBrains Mono 19pt | 等宽字体 |
 | 行距 | 1.25 | 提高可读性 |
 | **光标** | **Vertical Bar (竖线)** | **现代风格，不遮挡文字** |
 | 光标颜色 | #7DCFFF | 亮蓝色，高对比度 |
-| 窗口 | 120 x 35 | 适合 MacBook 屏幕 |
-| 历史 | 10000 行 | 足够的滚动缓冲 |
+| 窗口 | 120 x 50 | 适合主力开发窗口 |
+| 历史 | 50000 行 | AI 长输出友好 |
 | 透明度 | 0% | 完全不透明 |
 
 ## 详细配置文档
@@ -65,7 +67,7 @@ iTerm2 → Settings → General → Preferences
 
 | 快捷键 | 功能 |
 |--------|------|
-| `Cmd+1` | 快速呼出 iTerm2 窗口 |
+| `Ctrl+\`` | 快速呼出 iTerm2 窗口 |
 | `Cmd+T` | 新建标签 |
 | `Cmd+W` | 关闭标签 |
 | `Cmd+D` | 垂直分屏 |

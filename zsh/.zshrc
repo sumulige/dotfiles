@@ -63,12 +63,22 @@ eval "$(starship init zsh)"
 export EDITOR="code"
 
 # ===== Path =====
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.npm-global/bin:$PATH"
+path_prepend_if_dir() {
+  [[ -d "$1" ]] || return 0
+  case ":$PATH:" in
+    *":$1:"*) ;;
+    *) export PATH="$1:$PATH" ;;
+  esac
+}
+
+path_prepend_if_dir "$HOME/.local/share/fnm"
+path_prepend_if_dir "$HOME/.npm-global/bin"
+path_prepend_if_dir "$HOME/.local/share/fnm/aliases/default/bin"
+path_prepend_if_dir "$HOME/.local/bin"
 
 # ===== Python Version Manager (pyenv) - Lazy Load =====
 export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+path_prepend_if_dir "$PYENV_ROOT/bin"
 # 懒加载 pyenv：仅在首次调用 python/pip 时初始化
 # 修复：非交互式 shell 中函数可能不存在，需要回退到直接命令
 _pyenv_load() {
@@ -116,7 +126,7 @@ pyenv() {
 
 # ===== Node Version Manager (fnm) - Lazy Load =====
 # 懒加载 fnm：仅在首次调用 node/npm 时初始化
-# PATH 已在 .zshenv 中设置（支持非交互式 shell）
+# PATH 已在 .zshenv 中设置，默认版本的 npm 全局命令可直接使用
 # 修复：非交互式 shell 中函数可能不存在，需要回退到直接命令
 _fnm_load() {
   # 防止重复加载
@@ -125,6 +135,8 @@ _fnm_load() {
   unfunction node npm npx yarn pnpm 2>/dev/null
   eval "$(fnm env --use-on-cd --shell zsh)"
 }
+
+unfunction path_prepend_if_dir 2>/dev/null
 node() {
   if type _fnm_load &>/dev/null; then
     _fnm_load && command node "$@"

@@ -99,6 +99,7 @@ link_dotfiles() {
     print_step "链接配置文件..."
 
     # Zsh
+    ln -sf "$DOTFILES_DIR/zsh/.zshenv" ~/.zshenv
     ln -sf "$DOTFILES_DIR/zsh/.zshrc" ~/.zshrc
     ln -sf "$DOTFILES_DIR/zsh/.zimrc" ~/.zimrc
     print_success "Zsh 配置已链接"
@@ -148,7 +149,7 @@ show_completion() {
     echo "下一步："
     echo "  1. 重启终端"
     echo "  2. 运行: zimfw install"
-    echo "  3. 配置 iTerm2: 导入 iterm2/OneDarkPro.json"
+    echo "  3. iTerm2 Dynamic Profile 已由 sync.sh 链接"
     echo "  4. 配置 atuin: atuin register && atuin import zsh"
     echo "  5. 启动 Neovim 自动安装插件: nvim"
     echo ""
@@ -191,7 +192,8 @@ main() {
         full|*)
             install_core
             install_tools
-            link_dotfiles
+            print_step "运行配置同步..."
+            "$DOTFILES_DIR/sync.sh"
             initialize_zim
             cleanup
             ;;
